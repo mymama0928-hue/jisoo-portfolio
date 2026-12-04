@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>20초 크리스마스 단편 따라 만들기 — 「산타의 후임」</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Jua&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#1C1C1C;--sub:#6B6B6B;--line:#ECECEC;--soft:#F6F6F4;--accent:#1F6F68;--yellow:#FFD84D}
   *{box-sizing:border-box}
@@ -71,9 +71,55 @@
   .faq summary{cursor:pointer;font-weight:700}
   .faq p{color:var(--sub);margin:8px 0 0;font-size:17px}
   .end{text-align:center;font-size:24px;font-weight:900;margin:60px 0 0}
+
+  /* ===== 크리스마스 테마 ===== */
+  :root{--xred:#B3202A;--xred-d:#8E1520;--xgreen:#1E5B3E;--xgold:#C9A24A;--xcream:#FBF6EC;--accent:#1E5B3E;--yellow:#F2CD5C;--soft:#F5EFE3;--line:#E8DDC8}
+  html{background:var(--xcream)}
+  body{background:var(--xcream);position:relative}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:10px;z-index:20;
+    background:repeating-linear-gradient(-45deg,var(--xred) 0 14px,#fff 14px 28px,var(--xgreen) 28px 42px,#fff 42px 56px)}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75;
+    background-image:radial-gradient(3px 3px at 20px 30px,#D6E2EA 50%,transparent 51%),radial-gradient(2px 2px at 80px 120px,#D6E2EA 50%,transparent 51%),radial-gradient(4px 4px at 150px 60px,#D6E2EA 50%,transparent 51%),radial-gradient(2.5px 2.5px at 230px 170px,#D6E2EA 50%,transparent 51%),radial-gradient(3px 3px at 300px 90px,#D6E2EA 50%,transparent 51%);
+    background-size:320px 220px;animation:snow 18s linear infinite;filter:drop-shadow(0 0 1px rgba(150,130,100,.55))}
+  .snow.s2{background-size:420px 300px;animation-duration:28s;opacity:.55}
+  @keyframes snow{from{background-position:0 -220px}to{background-position:60px 880px}}
+  @media (prefers-reduced-motion:reduce){.snow{animation:none}}
+  .wrap{position:relative;z-index:1;padding-top:58px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--xred);color:#fff;font-weight:700;font-size:15px;border-radius:99px;padding:5px 14px;margin:0 0 12px;box-shadow:0 2px 0 var(--xred-d)}
+  h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:38px;color:var(--xred);letter-spacing:-.5px}
+  h1 .t2{color:var(--xgreen)}
+  .hero{background:#fff;border:3px solid var(--xgold);border-radius:20px;padding:8px;box-shadow:0 10px 30px rgba(120,80,20,.15);position:relative}
+  .hero::before{content:"🎄";position:absolute;left:-14px;top:-18px;font-size:34px;transform:rotate(-12deg)}
+  .hero::after{content:"⭐";position:absolute;right:-10px;top:-16px;font-size:28px}
+  .hero video{border-radius:14px}
+  .hero figcaption{color:var(--xred-d);font-weight:700}
+  .links a{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--xgreen)}
+  .links a:nth-child(even){border-left-color:var(--xred)}
+  .credit{background:#FFF6DA;border:1.5px dashed var(--xgold)}
+  .step{border-top:2px dashed var(--xgold)}
+  .step h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:27px;color:#2A1A12}
+  .n{background:var(--xred);box-shadow:0 0 0 3px var(--xcream),0 0 0 5px var(--xgold);font-family:"Noto Sans KR",sans-serif}
+  .step:nth-of-type(even) .n{background:var(--xgreen)}
+  .where{background:#E3EFE7;color:var(--xgreen)}
+  .cp{background:#fff;border-color:var(--line)}
+  .cp:has(+ pre.show){background:#fff}
+  pre.show{background:#FFFDF8;border-color:var(--line)}
+  .btn{background:var(--yellow);box-shadow:0 2px 0 #C9A24A}
+  .btn.ok{background:#8EDDB0;box-shadow:none}
+  .word{background:#E9F2EC;color:#234A35}
+  .word b{color:var(--xgreen)}
+  .set{background:#fff;border:1.5px solid var(--line)}
+  .set b{color:var(--xred)}
+  .sample{background:#fff;border:2px solid var(--xgold);border-radius:16px;padding:12px 14px}
+  .next{background:#fff;border:2px solid var(--xgreen)}
+  table.conti th{background:#F3EAD7}
+  table.conti{background:#fff}
+  .end{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:34px;color:var(--xred)}
+  .end small{display:block;font-size:20px;color:var(--xgreen);margin-top:4px}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div><div class="snow s2" aria-hidden="true"></div>
 <div class="wrap">
 
 <figure class="hero" id="hero">
@@ -81,7 +127,8 @@
   <figcaption>▲ 오늘 만들 완성 영상 「산타의 후임」 (20초 · 1080p)</figcaption>
 </figure>
 
-<h1>20초 크리스마스 단편 따라 만들기<br>「산타의 후임」</h1>
+<p class="kicker">🎅 Merry Christmas · 당근모임 AI 영상 수업</p>
+<h1>20초 크리스마스 단편 따라 만들기<br><span class="t2">「산타의 후임」</span> 🎁</h1>
 <p class="lead">오늘은 <b>예시 하나를 그대로</b> 따라 만들어요. 인물·이야기·카메라 무빙이 모두 정해져 있어서, 노란 <b>복사</b> 버튼 → 붙여넣기(<span class="ui">Ctrl</span>+<span class="ui">V</span>)만 하면 돼요.<br>10초 영상 2개 + 배경음악 → 1080p 완성 → 내 휴대폰으로 보내기.</p>
 
 <div class="links">
@@ -401,7 +448,7 @@
   </ol>
 </section>
 
-<p class="end">🎉 「산타의 후임」 완성!</p>
+<p class="end">🎄 「산타의 후임」 완성! 🎅<small>메리 크리스마스, 모두 수고하셨어요</small></p>
 
 </div>
 
