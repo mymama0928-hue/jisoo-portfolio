@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20초 크리스마스 단편 따라 만들기 — 「산타의 후임」</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1C1C1C;--sub:#6B6B6B;--line:#ECECEC;--soft:#F6F6F4;--accent:#1F6F68;--yellow:#FFD84D}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:19px;line-height:1.8;word-break:keep-all}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 22px 100px}
+  h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:900}
+  .lead{color:var(--sub);margin:0 0 28px}
+  a{color:var(--accent);font-weight:700}
+
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .links a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:14px 16px;font-weight:700}
+  .links a small{display:block;color:var(--sub);font-weight:400;font-size:15px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}}
+
+  .credit{background:#FFF8DD;border-radius:12px;padding:14px 18px;font-size:17px}
+
+  .step{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+  .step h2{display:flex;align-items:center;gap:14px;font-size:24px;margin:0 0 14px;line-height:1.3}
+  .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900}
+  .where{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:#E6F2F0;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+  ol{padding-left:24px;margin:0 0 16px}
+  li{margin:4px 0}
+  .ui{background:var(--soft);border:1px solid #DDD;border-radius:6px;padding:0 6px;font-weight:700;font-size:17px;white-space:nowrap}
+  .tip{color:var(--sub);font-size:17px;margin:8px 0 0}
+
+  /* 복사 줄 */
+  .cp{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 12px 12px 18px;margin:10px 0}
+  .cp .t{flex:1;font-weight:700}
+  .cp .t small{display:block;font-weight:400;color:var(--sub);font-size:15px;line-height:1.5}
+  .btn{flex:none;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--yellow);color:var(--ink);cursor:pointer}
+  .btn.ok{background:#8EDDB0}
+  details.view{margin:-4px 0 10px}
+  details.view summary{cursor:pointer;color:var(--sub);font-size:15px;padding-left:18px}
+  pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px;font-size:15px;line-height:1.6;margin:8px 0 0;font-family:inherit}
+  pre.show{background:#FAFAF7;border:1.5px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin:-12px 0 14px;padding:16px 18px;font-size:16.5px;line-height:1.75;color:#2A2A2A}
+  .cp:has(+ pre.show){border-radius:14px 14px 0 0;background:#fff}
+
+  .set{background:var(--soft);border-radius:12px;padding:14px 18px;font-size:17px;margin:10px 0}
+  .set b{color:var(--accent)}
+  .warn{background:#FFF1F0;border:2px solid #E5484D;border-radius:14px;padding:16px 18px;margin:12px 0;font-size:18px;line-height:1.7}
+  .warn b{color:#C62828}
+
+  .moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+  .moves div{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.5}
+  .moves b{display:block}
+  .moves small{color:var(--sub)}
+  @media(max-width:560px){.moves{grid-template-columns:1fr}}
+  .word{display:block;background:#EEF6F4;border-radius:10px;padding:8px 14px;font-size:16px;color:#27524E;margin:0 0 12px}
+  .word b{color:#1F6F68}
+  .shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0 4px;display:block}
+  .cap{font-size:14px;color:var(--sub);margin:0 0 12px}
+  table.conti{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6;margin:10px 0}
+  table.conti th,table.conti td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  table.conti th{background:var(--soft);white-space:nowrap}
+  .next{background:var(--soft);border-radius:16px;padding:22px;margin-top:56px}
+  .next h2{margin:0 0 6px;font-size:22px}
+  mark.slot{background:#FFE58A;color:#1C1C1C;border-radius:4px;padding:0 3px;font-weight:700}
+  .hero{margin:0 0 28px}
+  .hero video{width:100%;border-radius:16px;background:#000;display:block;aspect-ratio:16/9}
+  .hero figcaption{font-size:15px;color:var(--sub);margin-top:6px;text-align:center}
+  .faq{margin-top:56px}
+  .faq h2{font-size:22px}
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:var(--sub);margin:8px 0 0;font-size:17px}
+  .end{text-align:center;font-size:24px;font-weight:900;margin:60px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<figure class="hero" id="hero">
+  <video src="video/final.mp4?v=1" controls playsinline preload="metadata" poster="img/space_busstop.jpg" onerror="document.getElementById('hero').style.display='none'"></video>
+  <figcaption>▲ 오늘 만들 완성 영상 「산타의 후임」 (20초 · 1080p)</figcaption>
+</figure>
+
+<h1>20초 크리스마스 단편 따라 만들기<br>「산타의 후임」</h1>
+<p class="lead">오늘은 <b>예시 하나를 그대로</b> 따라 만들어요. 인물·이야기·카메라 무빙이 모두 정해져 있어서, 노란 <b>복사</b> 버튼 → 붙여넣기(<span class="ui">Ctrl</span>+<span class="ui">V</span>)만 하면 돼요.<br>10초 영상 2개 + 배경음악 → 1080p 완성 → 내 휴대폰으로 보내기.</p>
+
+<div class="links">
+  <a href="https://chatgpt.com" target="_blank" rel="noopener">① 챗GPT<small>콘티 · 이미지</small></a>
+  <a href="https://flow.google.com" target="_blank" rel="noopener">② 구글 플로우<small>캐릭터 등록 · 영상</small></a>
+  <a href="https://flowmusic.app" target="_blank" rel="noopener">③ 플로우 뮤직<small>배경음악</small></a>
+  <a href="https://promptwhat.github.io/bgm-separator/" target="_blank" rel="noopener">④ BGM OFF<small>배경음 빼기</small></a>
+  <a href="https://www.capcut.com/ko-kr/tools/desktop-video-editor" target="_blank" rel="noopener">⑤ 캡컷 PC<small>편집 · 내보내기</small></a>
+  <a href="https://www.kakaocorp.com/page/service/service/KakaoTalk" target="_blank" rel="noopener">⑥ 카카오톡 PC<small>내 폰으로 보내기</small></a>
+</div>
+
+<div class="credit">🪙 <b>무료 계정 플로우 크레딧 50개</b> — Omni 1.1 Flash가 있으면 10초 1개 15개 × 2개 = 30개(+ 다시 만들기 1번). <b>Omni 1.2 Flash만 있으면 10초 1개에 30개</b>라 무료로는 영상 1개만 돼요 → 컷1만 만들고, 컷2는 강사 예시 영상으로 이어 붙여요.</div>
+
+<!-- 1 -->
+<section class="step">
+  <h2><span class="n">1</span>오늘의 로그라인</h2>
+  <span class="word"><b>로그라인</b> = 이야기 전체를 <b>한 문장</b>으로 줄인 것. 영화 포스터 아래 적힌 한 줄 소개예요.</span>
+  <div class="cp"><div class="t">📌 「산타의 후임」</div><button class="btn" data-c="logline">복사</button></div>
+  <pre class="show" id="logline">은퇴를 앞둔 산타가 크리스마스이브 버스정류장에서, 올해 착한 일을 하나도 못 했다는 지친 직장인 하은을 자기 후임으로 점찍는다.</pre>
+  <img class="shot" src="img/style_ref.jpg" alt="오늘의 그림체 레퍼런스" style="max-width:360px;margin-left:auto;margin-right:auto">
+  <p class="cap" style="text-align:center">▲ 오늘의 그림체 레퍼런스 — 3·4번에서 이 사진을 챗GPT에 올리고 시작해요 (필름 화보 · 금빛 햇살 · 남색과 금색)</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:16px">
+    <div style="background:var(--soft);border-radius:12px;padding:12px 14px"><b>산타</b><br>70대 할아버지. 흰 수염, 금테 안경, 남색 벨벳 코트. 올해로 은퇴. 다정하고 능청스러운 목소리</div>
+    <div style="background:var(--soft);border-radius:12px;padding:12px 14px"><b>하은</b><br>30대 직장인. 웨이브 갈색 머리, 남색 롱코트. 야근에 지쳐 "올해 착한 일 하나도 못 했다"고 생각함</div>
+  </div>
+  <p class="tip">⚠️ 사람 인물은 꼭 <b>성인</b>으로 써요. 어린아이로 쓰면 플로우가 "미성년자 정책" 오류로 영상을 안 만들어 줘요.</p>
+</section>
+
+<!-- 2 -->
+<section class="step">
+  <h2><span class="n">2</span>콘티와 대사</h2>
+  <span class="word"><b>콘티</b> = 컷마다 무엇이 보이고, 카메라가 어떻게 움직이고, 누가 무슨 말을 하는지 적은 <b>영화 설계도</b>. 오늘은 10초짜리 컷 2개예요.</span>
+  <table class="conti">
+    <tr><th>컷</th><th>카메라 무빙</th><th>동작 · 대사 (한 번에 한 명만 말해요)</th></tr>
+    <tr><td><b>1</b><br>0~10초<br>질문</td><td>투샷에서 천천히 다가가기<br>(Two Shot · Push In)</td><td>하은이 벤치에 앉아 지친 얼굴로 먼 곳을 본다. 산타가 옆에 앉아 있다.<br>[0~3초] 산타: "올해 착한 일 했어요?"<br>[3~6초] 하은: "…아니요. 바빠서요."<br>[6~10초] 대사 없음. 하은이 고개를 숙인다.</td></tr>
+    <tr><td><b>2</b><br>10~20초<br>반전</td><td>하은 어깨 너머로 산타 얼굴<br>(Over-the-Shoulder)<br>→ 천천히 빠지며 투샷<br>(Pull Out)</td><td>[0~3초] 산타: "아까 할머니 짐 들어 드렸잖아요."<br>[3~5초] 하은: "그걸… 어떻게 아세요?"<br>[5~8초] 산타: "내년부터 같이 일합시다. 제 후임으로."<br>[8~10초] 대사 없음. 하은이 놀라 산타를 바라본다.</td></tr>
+  </table>
+  <div class="moves">
+    <div><b>투샷 (Two Shot)</b><small>두 사람이 한 화면에 → 관계</small></div>
+    <div><b>천천히 다가가기 (Push In)</b><small>카메라가 다가감 → 집중</small></div>
+    <div><b>어깨 너머 (Over-the-Shoulder)</b><small>듣는 사람 어깨 너머로 말하는 사람 → 대화</small></div>
+    <div><b>천천히 빠지기 (Pull Out)</b><small>카메라가 물러남 → 여운</small></div>
+  </div>
+  <p class="tip">대사는 컷마다 3마디 이하로 짧게 했어요. 10초에 대사를 많이 넣으면 마지막 대사가 잘리거나, <b>다른 사람이 대신 말하는 오류</b>가 생겨요.</p>
+</section>
+
+<!-- 3 -->
+<section class="step">
+  <h2><span class="n">3</span>캐릭터 시트 만들기 (2명)</h2>
+  <span class="where">챗GPT</span>
+  <span class="word"><b>캐릭터 시트</b> = 한 인물을 <b>앞 · 뒤 · 얼굴</b> 3칸으로 보여 주는 "인물 신분증". 이게 있어야 영상 2개에서 얼굴·옷이 안 바뀌어요.</span>
+  <p style="margin:0 0 4px"><b>① 먼저 그림체 레퍼런스 받기</b> — 이 사진을 챗GPT에 같이 올려야 같은 느낌이 나와요.</p>
+  <div class="cp"><div class="t">🎨 레퍼런스 사진 <small>내려받아 <b>스타일.jpg</b>로 저장해 두세요</small></div><a class="btn" href="img/style_ref.jpg" download="스타일.jpg" style="text-decoration:none">내려받기</a></div>
+  <p style="margin:12px 0 4px"><b>② 챗GPT에서 만들기</b></p>
+  <ol>
+    <li>챗GPT <span class="ui">새 채팅</span> → 입력 칸 왼쪽 <span class="ui">+</span> → <b>스타일.jpg</b> 올리기</li>
+    <li>그 아래에 프롬프트 붙여넣기 → <span class="ui">Enter</span></li>
+    <li>이미지 <span class="ui">⬇ 다운로드</span> → 파일 이름 <b>산타.jpg</b>로 저장</li>
+    <li>하은도 <b>새 채팅</b>에서 똑같이(사진 올리기 → 프롬프트) → <b>하은.jpg</b>로 저장</li>
+  </ol>
+  <p class="tip">🆘 챗GPT가 "이미지 생성 한도" 때문에 안 만들어 주면 강사에게 말해 주세요. 미리 만든 시트 파일을 드려요.</p>
+  <img class="shot" src="img/char_santa.jpg" alt="산타 캐릭터 시트 예시"><p class="cap">▲ 이렇게 나와야 해요 — 왼쪽 앞모습(머리 없음, 목 단면만) · 가운데 뒷모습 · 오른쪽 얼굴</p>
+  <div class="cp"><div class="t">🎅 산타 캐릭터 시트</div><button class="btn" data-c="charA">복사</button></div>
+  <pre class="show" id="charA">첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진으로 아래 캐릭터 시트를 가로 16:9 비율로 만들어 줘.
+
+[인물]
+70대 할아버지 산타. 풍성한 흰 수염과 흰 머리, 주름진 따뜻한 눈매, 금테 동그란 안경. 깊은 남색 벨벳 코트(금색 자수 테두리, 금단추), 흰 털 칼라, 남색 털모자(끝에 흰 방울), 갈색 가죽 장갑, 검은 가죽 부츠. 손에 아무것도 들지 않음.
+
+[캐릭터 시트 형식 — 꼭 이대로]
+같은 너비의 세로 3칸. 배경은 완전한 흰색 스튜디오, 칸 사이 선·테두리·글자 없음.
+가장 중요한 규칙: 왼쪽 칸에는 머리와 얼굴이 절대 보이지 않는다. 마네킹처럼 목 윗부분이 짧은 목 단면으로 끝나고 그 위는 흰 배경. 목 아래부터 발끝까지만 보인다.
+- 왼쪽 칸: 전신 정면, 목 단면부터 발끝까지. 두 팔은 몸 옆에 자연스럽게 내림.
+- 가운데 칸: 전신 뒷모습, 머리 끝부터 발끝까지.
+- 오른쪽 칸: 정면 얼굴 클로즈업, 머리 위부터 가슴까지, 카메라를 똑바로 봄. 얼굴이 칸을 꽉 채우게.
+- 왼쪽과 가운데 인물의 키·몸 크기·발 위치는 완전히 같다. 세 칸 모두 같은 사람, 같은 옷.
+
+[그림체 — 꼭 이대로]
+첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진. 금빛 햇살, 깊은 남색·파랑과 금색이 중심인 색감, 필름 카메라 같은 자연스러운 피부 질감과 은은한 입자감. 일러스트·3D·만화 느낌 없음.</pre>
+  <img class="shot" src="img/char_haeun.jpg" alt="하은 캐릭터 시트 예시"><p class="cap">▲ 이렇게 나와야 해요 — 왼쪽 앞모습(머리 없음) · 가운데 뒷모습 · 오른쪽 얼굴</p>
+  <div class="cp"><div class="t">👩‍💼 하은 캐릭터 시트</div><button class="btn" data-c="charB">복사</button></div>
+  <pre class="show" id="charB">첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진으로 아래 캐릭터 시트를 가로 16:9 비율로 만들어 줘.
+
+[인물]
+30대 한국인 여성 직장인 하은. 성인 얼굴. 어깨 아래까지 오는 웨이브 진 갈색 긴 머리, 피곤하지만 단정한 얼굴, 작은 금 귀걸이. 남색 울 롱코트 안에 아이보리 니트, 회색 슬랙스, 검은 로퍼. 가방·장갑 없음. 손에 아무것도 들지 않음.
+
+[캐릭터 시트 형식 — 꼭 이대로]
+같은 너비의 세로 3칸. 배경은 완전한 흰색 스튜디오, 칸 사이 선·테두리·글자 없음.
+가장 중요한 규칙: 왼쪽 칸에는 머리와 얼굴이 절대 보이지 않는다. 마네킹처럼 목 윗부분이 짧은 목 단면으로 끝나고 그 위는 흰 배경. 목 아래부터 발끝까지만 보인다.
+- 왼쪽 칸: 전신 정면, 목 단면부터 발끝까지. 두 팔은 몸 옆에 자연스럽게 내림.
+- 가운데 칸: 전신 뒷모습, 머리 끝부터 발끝까지.
+- 오른쪽 칸: 정면 얼굴 클로즈업, 머리 위부터 가슴까지, 카메라를 똑바로 봄. 얼굴이 칸을 꽉 채우게.
+- 왼쪽과 가운데 인물의 키·몸 크기·발 위치는 완전히 같다. 세 칸 모두 같은 사람, 같은 옷.
+
+[그림체 — 꼭 이대로]
+첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진. 금빛 햇살, 깊은 남색·파랑과 금색이 중심인 색감, 필름 카메라 같은 자연스러운 피부 질감과 은은한 입자감. 일러스트·3D·만화 느낌 없음.</pre>
+  <p class="tip">✔️ 확인: 왼쪽 칸에 <b>머리가 없어야</b> 해요(목 아래부터만). 머리가 보이면 같은 채팅에 아래 수정 프롬프트를 넣으세요.</p>
+  <div class="cp"><div class="t">✂️ 수정 프롬프트 · 왼쪽 칸 머리 지우기<small>머리가 보일 때만</small></div><button class="btn" data-c="fixhead">복사</button></div>
+  <pre class="show" id="fixhead">좋아, 키와 크기는 이대로 완벽해. 딱 하나만 고쳐 줘: 왼쪽 칸(전신 정면) 인물의 머리를 빼낸 것처럼 목 윗부분을 짧은 목 단면으로 끝내고, 머리·얼굴·머리카락은 전혀 보이지 않게 그 자리를 흰 배경으로 비워 줘. 목 아래부터 발끝까지는 지금 크기와 위치 그대로. 가운데·오른쪽 칸은 바꾸지 마.</pre>
+</section>
+
+<!-- 4 -->
+<section class="step">
+  <h2><span class="n">4</span>공간 시트 만들기</h2>
+  <span class="where">챗GPT</span>
+  <span class="word"><b>공간 시트</b> = 촬영 장소를 <b>여러 방향·여러 크기</b>로 찍은 사진 모음. 카메라가 움직여도 배경이 바뀌지 않게 해 줘요.</span>
+  <ol>
+    <li>챗GPT <span class="ui">새 채팅</span> → <span class="ui">+</span> → <b>스타일.jpg</b> 올리기 → 프롬프트 붙여넣기 → <span class="ui">Enter</span></li>
+    <li>이미지 <span class="ui">⬇ 다운로드</span> → 파일 이름 <b>정류장.jpg</b>로 저장</li>
+  </ol>
+  <img class="shot" src="img/space_busstop.jpg" alt="정류장 공간 시트 예시"><p class="cap">▲ 이렇게 나와야 해요 — 윗줄 전경 2장(눈높이 · 내려다보기) · 아랫줄 디테일 5장</p>
+  <div class="cp"><div class="t">🚏 정류장 공간 시트</div><button class="btn" data-c="space">복사</button></div>
+  <pre class="show" id="space">첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진으로 아래 공간 시트 이미지를 가로 16:9 비율로 만들어 줘. 사람은 넣지 마.
+
+[공간]
+크리스마스이브 늦은 오후, 눈이 얇게 쌓인 한국 도심의 버스정류장. 남색 철제 지붕의 유리 정류장, 나무 벤치 하나, 뒤로 금빛 햇살을 받는 오래된 붉은 벽돌 건물과 가로수, 가게 창문의 작은 금색 전구 장식, 하늘은 맑은 파랑. 사람·동물 없음. 글자·간판·노선번호·로고 없음.
+
+[공간 시트 형식 — 꼭 이대로]
+연한 아이보리색 배경 위에 사진 7장을 콜라주로 배치. 사진 사이에는 얇은 아이보리 여백.
+- 윗줄: 가로로 넓은 사진 2장 · 왼쪽: 길 건너편에서 눈높이로 바라본 정류장 전체와 벤치 · 오른쪽: 높은 곳에서 내려다본 정류장과 눈 덮인 거리 (하이 앵글)
+- 아랫줄: 세로로 긴 사진 5장, 각각 다른 디테일 · 눈이 얇게 쌓인 나무 벤치 클로즈업 · 정류장 유리 지붕 너머 파란 하늘 (로우 앵글) · 금색 전구가 걸린 가게 창문 · 벽돌 건물과 가로수 길 · 정류장 바닥에 쌓인 눈과 발자국
+- 7장 모두 같은 장소, 같은 시간대, 같은 빛.
+
+[그림체 — 꼭 이대로]
+첨부한 사진과 똑같은 느낌의 실사 필름 화보 사진. 비스듬한 금빛 햇살, 깊은 남색·파랑과 금색이 중심인 색감, 은은한 필름 입자감, 얕은 심도. 일러스트·3D 느낌 없음.</pre>
+</section>
+
+<!-- 5 -->
+<section class="step">
+  <h2><span class="n">5</span>플로우에 캐릭터·공간 등록하기</h2>
+  <span class="where">구글 플로우</span>
+  <span class="word"><b>캐릭터 등록</b> = 인물 사진에 <b>이름·목소리·설명</b>을 붙여 저장하는 것. 한 번 등록하면 영상마다 @로 불러와 같은 얼굴·목소리로 나와요.</span>
+  <div class="warn">🚨 <b>오늘 가장 중요한 두 가지</b><br>① <b>캐릭터는 반드시 등록하고, 영상 프롬프트에서 @로 불러옵니다.</b> 등록 없이 글로만 만들면 컷1과 컷2에서 얼굴·옷·목소리가 달라져요.<br>② <b>캐릭터 정보 첫 줄에 "반드시 한국어로만 말한다"</b>를 넣습니다. 아래 캐릭터 정보를 그대로 복사하면 돼요.</div>
+  <p style="margin:0 0 4px"><b>① 새 프로젝트</b></p>
+  <ol>
+    <li>구글 플로우 → <span class="ui">+ 새 프로젝트</span> → 왼쪽 위 프로젝트 이름 클릭 → <b>산타</b> → <span class="ui">Enter</span></li>
+  </ol>
+  <p style="margin:12px 0 4px"><b>② 산타 캐릭터 만들기</b></p>
+  <ol>
+    <li>왼쪽 메뉴 <span class="ui">캐릭터</span> → <span class="ui">+ 신규 캐릭터</span> → 아래 <span class="ui">업로드</span> → <b>산타.jpg</b></li>
+    <li>「제목 없는 캐릭터」 옆 <span class="ui">✏️</span> → <b>산타</b> 입력 → <span class="ui">Enter</span></li>
+    <li><span class="ui">캐릭터 정보</span> 칸에 아래 글 붙여넣기</li>
+  </ol>
+  <div class="cp"><div class="t">🎅 산타 · 캐릭터 정보</div><button class="btn" data-c="infoA">복사</button></div>
+  <pre class="show" id="infoA">반드시 한국어(Korean)로만 말한다. 영어·일본어·중국어 대사 절대 금지. 자막 없음.
+70대 할아버지 산타. 올해로 은퇴를 앞두고 있다. 다정하고 능청스러운 낮은 목소리로 천천히 말한다. 실사 필름 화보 느낌의 캐릭터. 얼굴·수염·안경·남색 코트는 등록된 사진과 항상 똑같이.</pre>
+  <ol start="4">
+    <li><span class="ui">음성 선택</span> → 검색 칸에 <b>Charon</b> 입력 → 클릭 (Male, informative, lower pitch)</li>
+    <li>오른쪽 위 <span class="ui">완료</span></li>
+  </ol>
+  <p style="margin:12px 0 4px"><b>③ 하은 캐릭터 만들기</b> — ②와 똑같이, 사진은 <b>하은.jpg</b>, 목소리는 <b>Achernar</b> (Female, soft, high pitch)</p>
+  <div class="cp"><div class="t">👩‍💼 하은 · 캐릭터 정보</div><button class="btn" data-c="infoB">복사</button></div>
+  <pre class="show" id="infoB">반드시 한국어(Korean)로만 말한다. 영어·일본어·중국어 대사 절대 금지. 자막 없음.
+30대 성인 여성 직장인 하은. 야근에 지쳐 있고, 조용하고 작은 목소리로 짧게 말한다. 실사 필름 화보 느낌의 캐릭터. 얼굴·머리·남색 코트는 등록된 사진과 항상 똑같이.</pre>
+  <p style="margin:12px 0 4px"><b>④ 정류장 공간 시트 올리기</b></p>
+  <ol>
+    <li>왼쪽 메뉴 <span class="ui">전체 미디어</span> → 아래 프롬프트 창 왼쪽 <span class="ui">+</span> → <span class="ui">미디어 업로드</span> → <b>정류장.jpg</b></li>
+  </ol>
+  <p class="tip">파일 이름이 그대로 이름표가 돼요. 영상을 만들 때 @ 다음에 <b>산타 · 하은 · 정류장</b>을 입력해서 찾아요.</p>
+</section>
+
+<!-- 6 -->
+<section class="step">
+  <h2><span class="n">6</span>영상 ① 만들기 (10초 · 질문)</h2>
+  <span class="where">구글 플로우</span>
+  <div class="set">오른쪽 아래 설정 칸: <b>동영상 · 소재 · 16:9 · Omni 1.1 Flash · 720p · 10초 · x1</b> → 맨 아래 <b>15 크레딧</b> 확인<br><span style="color:var(--sub);font-size:15px">목록에 Omni 1.1 Flash가 없으면 <b>Omni 1.2 Flash</b>(30 크레딧)를 고르세요. 무료 계정은 오늘 영상 1개만 만들 수 있어요.</span></div>
+  <ol>
+    <li>프롬프트 창에 아래 프롬프트 붙여넣기</li>
+    <li>노란 칸 <mark class="slot">[@정류장]</mark> <mark class="slot">[@산타]</mark> <mark class="slot">[@하은]</mark>을 하나씩 지우고 → <span class="ui">@</span> 입력 → 이름 입력 → <span class="ui">Enter</span><br><b>✔️ 창 위에 작은 사진이 3개(정류장·산타·하은) 붙어 있는지 꼭 확인!</b></li>
+    <li>오른쪽 <span class="ui">→</span> 버튼 → 1~3분 기다리기</li>
+  </ol>
+  <p class="tip">⌨️ 프롬프트 창에서 <span class="ui">Enter</span>는 <b>바로 전송</b>이에요. 줄바꿈은 <span class="ui">Shift</span>+<span class="ui">Enter</span>. 복사해서 붙여넣으면 줄바꿈이 그대로 들어가요.</p>
+  <div class="cp"><div class="t">🎬 영상 ① · 컷 1 질문</div><button class="btn" data-c="vid1">복사</button></div>
+  <pre class="show" id="vid1">[중요] 모든 대사는 반드시 한국어(Korean)로만. 영어 대사 절대 금지. 등장인물은 등록된 캐릭터 그대로.
+<mark class="slot">[@정류장]</mark> 크리스마스이브 늦은 오후, 눈이 얇게 쌓인 도심 버스정류장, 비스듬한 금빛 햇살. 실사 필름 화보 느낌, 깊은 남색과 금색 색감, 은은한 필름 입자감, 얕은 심도.
+<mark class="slot">[@하은]</mark>(30대 성인 여성)이 정류장 벤치에 앉아 지친 얼굴로 먼 곳을 본다. 옆에 <mark class="slot">[@산타]</mark>(70대 할아버지)가 앉아 있다.
+[0~3초] 산타만 말한다. 산타가 하은 쪽으로 고개를 돌려 한국어로 다정하게 묻는다: &quot;올해 착한 일 했어요?&quot; 이때 하은은 입을 다물고 있다.
+[3~6초] 하은만 말한다. 하은이 작게 한숨 쉬며 한국어로 말한다: &quot;…아니요. 바빠서요.&quot; 이때 산타는 입을 다물고 미소 짓는다.
+[6~10초] 대사 없음. 하은이 고개를 숙인다.
+카메라: 두 사람이 함께 보이는 투샷(Two Shot)에서 10초 동안 천천히 다가가기(Push In). 눈높이(eye level).
+두 사람 모두 손에 아무것도 들지 않는다. 가방·쇼핑백·선물 상자 없음. 벤치 위에도 물건 없음.
+얼굴·옷·목소리는 등록된 <mark class="slot">[@산타]</mark>, <mark class="slot">[@하은]</mark>과 완전히 똑같이.
+모든 대사는 반드시 한국어(Korean). 영어로 말하지 않음. 음악 없음, 배경음악 없음, 자막 없음, 화면에 글자 없음.</pre>
+  <p class="tip">⚠️ <b>x1</b>인지 꼭 확인! x2면 크레딧이 두 배로 빠져요.</p>
+</section>
+
+<!-- 7 -->
+<section class="step">
+  <h2><span class="n">7</span>영상 ② 만들기 (10초 · 반전)</h2>
+  <span class="where">구글 플로우</span>
+  <p style="margin:0">설정은 6번과 똑같아요. 프롬프트를 바꿔 넣고, 노란 칸을 <span class="ui">@</span>로 바꿔 주세요.</p>
+  <div class="cp"><div class="t">🎬 영상 ② · 컷 2 반전</div><button class="btn" data-c="vid2">복사</button></div>
+  <pre class="show" id="vid2">[중요] 모든 대사는 반드시 한국어(Korean)로만. 영어 대사 절대 금지. 등장인물은 등록된 캐릭터 그대로.
+<mark class="slot">[@정류장]</mark> 크리스마스이브 늦은 오후, 눈이 얇게 쌓인 도심 버스정류장, 비스듬한 금빛 햇살. 실사 필름 화보 느낌, 깊은 남색과 금색 색감, 은은한 필름 입자감, 얕은 심도.
+<mark class="slot">[@하은]</mark>(30대 성인 여성)과 <mark class="slot">[@산타]</mark>(70대 할아버지)가 같은 정류장 벤치에 나란히 앉아 있다.
+[0~3초] 산타만 말한다. 산타가 눈을 찡긋하며 한국어로 말한다: &quot;아까 할머니 짐 들어 드렸잖아요.&quot; 이때 하은은 입을 다물고 듣는다.
+[3~5초] 하은만 말한다. 하은이 깜짝 놀라 한국어로 말한다: &quot;그걸… 어떻게 아세요?&quot; 이때 산타는 입을 다물고 있다.
+[5~8초] 산타만 말한다. 산타가 하은의 눈을 보며 한국어로 말한다: &quot;내년부터 같이 일합시다. 제 후임으로.&quot; 이때 하은은 입을 다물고 있다.
+[8~10초] 대사 없음. 하은이 입을 다문 채 놀란 눈으로 산타를 바라본다.
+카메라: 0~5초 하은의 어깨 너머로 산타 얼굴(Over-the-Shoulder) → 5~10초 천천히 뒤로 빠지며(Pull Out) 정류장에 앉은 두 사람의 투샷.
+두 사람 모두 손에 아무것도 들지 않는다. 가방·쇼핑백·선물 상자 없음. 벤치 위에도 물건 없음.
+얼굴·옷·목소리는 등록된 <mark class="slot">[@산타]</mark>, <mark class="slot">[@하은]</mark>과 완전히 똑같이.
+모든 대사는 반드시 한국어(Korean). 영어로 말하지 않음. 음악 없음, 배경음악 없음, 자막 없음, 화면에 글자 없음.</pre>
+  <p class="tip">⚠️ 손에 <b>물건이 생기면</b> 그 영상은 버리고 다시 만드세요.<br>🗣️ <b>한 사람의 대사를 다른 사람이 말하면</b> → 다시 생성하세요. [0~3초] 같은 시간 표시와 "이때 ○○은 입을 다문다" 문장을 지우지 마세요.<br>🇺🇸 <b>영어로 말하면</b> → 5번 캐릭터 정보 첫 줄과 프롬프트 첫 줄 [중요] 문장이 있는지 확인하고 다시 생성하세요.</p>
+  <p style="margin:18px 0 4px"><b>🆘 플랜 B — "정책 위반" 오류가 뜰 때</b></p>
+  <p class="tip" style="margin:0 0 6px">캐릭터 @를 빼고 인물을 <b>글로만</b> 설명해요. <mark class="slot">[@정류장]</mark>만 @로 넣어요. 위 프롬프트에서 <mark class="slot">[@산타]</mark> 자리에 <b>"흰 수염에 금테 안경, 남색 벨벳 코트를 입은 70대 할아버지 산타"</b>, <mark class="slot">[@하은]</mark> 자리에 <b>"웨이브 갈색 긴 머리에 남색 롱코트를 입은 30대 여성 직장인 하은"</b>을 써 넣으면 돼요.</p>
+</section>
+
+<!-- 8 -->
+<section class="step">
+  <h2><span class="n">8</span>영상 제목 바꾸고 다운로드</h2>
+  <span class="where">구글 플로우</span>
+  <ol>
+    <li>완성된 영상 클릭 → 왼쪽 위 영어 제목 클릭 → <b>산타_컷1</b> 입력 → <span class="ui">Enter</span></li>
+    <li>오른쪽 위 <span class="ui">⬇</span> → <span class="ui">720p 원본 크기</span></li>
+    <li>영상 ②도 똑같이 → <b>산타_컷2</b></li>
+  </ol>
+  <p class="tip">파일은 <b>다운로드</b> 폴더에 저장돼요. 영상 구석 워터마크는 무료 계정이라 생겨요.</p>
+</section>
+
+<!-- 9 -->
+<section class="step">
+  <h2><span class="n">9</span>배경음 빼기 <span style="font-size:16px;color:var(--sub);font-weight:400">(배경음악이 들릴 때만)</span></h2>
+  <span class="where">BGM OFF</span>
+  <span class="word"><b>배경음 분리</b> = AI가 영상 속 소리를 <b>대사·효과음</b>과 <b>배경음악</b>으로 나눠 주는 것. 플로우가 몰래 깔아 둔 음악을 빼고 대사만 남겨요.</span>
+  <img class="shot" src="img/bgmoff.jpg?v=3" alt="BGM OFF 작업 화면"><p class="cap">▲ BGM OFF 작업 화면 — 왼쪽에 영상을 넣고, 오른쪽에서 남길 소리를 골라요</p>
+  <p style="margin:0 0 6px">먼저 영상 2개를 재생해 들어 보세요. <b>대사만 들리면 이 단계는 건너뛰어요.</b> 대사 뒤에 음악이 깔려 있으면 아래처럼 빼 주세요.</p>
+  <ol>
+    <li><a href="https://promptwhat.github.io/bgm-separator/" target="_blank" rel="noopener">BGM OFF</a>를 크롬으로 열기</li>
+    <li>「영상을 여기에 놓아주세요」 칸에 <b>산타_컷1</b> 영상 끌어다 놓기</li>
+    <li>오른쪽 <span class="ui">남길 소리 선택</span>에서 <b>배경음 중간 (추천)</b> 그대로 두기</li>
+    <li><span class="ui">배경음악 분리하기 →</span> 클릭 → 끝나면 들어 보고 <b>영상</b> 내려받기</li>
+    <li>컷2도 똑같이</li>
+  </ol>
+  <p class="tip">⏳ 처음 한 번은 AI 프로그램을 내려받느라 몇 분 걸릴 수 있어요. 영상은 인터넷에 올라가지 않고 내 노트북 안에서만 처리돼요.</p>
+</section>
+
+<!-- 10 -->
+<section class="step">
+  <h2><span class="n">10</span>배경음악 만들기</h2>
+  <span class="where">플로우 뮤직</span>
+  <span class="word"><b>연주곡(Instrumental)</b> = 가사·목소리 없이 악기 소리만 있는 음악. <b>재즈 연주곡</b> = 피아노·베이스·드럼이 어우러진 부드러운 음악.</span>
+  <ol>
+    <li>플로우 뮤직 → <span class="ui">로그인</span> → <span class="ui">Google로 계속하기</span></li>
+    <li>가운데 「함께 만들어 봐요…」 칸에 아래 프롬프트 붙여넣기 → <span class="ui">Enter</span></li>
+  </ol>
+  <img class="shot" src="img/flowmusic_home.jpg?v=3" alt="플로우 뮤직 첫 화면">
+  <p class="cap">▲ 플로우 뮤직 첫 화면 — 가운데 칸에 프롬프트를 넣어요. 가사 칸은 따로 없어요.</p>
+  <ol start="3">
+    <li>AI 프로듀서가 30초쯤 뒤 곡을 만들어 줘요 (곡은 1분이 넘게 나와요 — 캡컷에서 20초로 잘라요)</li>
+    <li><b>가사 확인:</b> 곡 제목 클릭 → 아래 <b>Lyrics</b>에 <b>[Instrumental]</b>이라고 나오면 가사 없는 곡 ✅</li>
+    <li>곡의 <span class="ui">⋯</span> → <span class="ui">Download</span> → <span class="ui">MP3</span> → 다운로드 폴더에 저장</li>
+  </ol>
+  <div class="cp"><div class="t">🎵 배경음악 · 가사 없는 크리스마스 재즈</div><button class="btn" data-c="music">복사</button></div>
+  <pre class="show" id="music">가사 없는 연주곡(Instrumental)만 만들어 줘.
+가사 없음, 노래 없음, 보컬 없음, 허밍·코러스·말소리도 없음.
+크리스마스이브 버스정류장에서 은퇴를 앞둔 산타가 지친 직장인을 후임으로 점찍는 20초짜리 따뜻하고 유쾌한 단편의 배경음악.
+잔잔한 재즈 풍 크리스마스 연주곡. 부드러운 피아노, 브러시 드럼, 콘트라베이스, 작은 썰매 방울 소리, 템포 약 85 BPM.
+처음은 조용하고 쓸쓸하게, 중간부터 따뜻하고 장난스럽게, 마지막은 반짝이듯 부드럽게 끝나기.</pre>
+</section>
+
+<!-- 11 -->
+<section class="step">
+  <h2><span class="n">11</span>캡컷으로 편집하기</h2>
+  <span class="where">캡컷 PC</span>
+  <span class="word"><b>타임라인</b> = 화면 아래 영상·음악을 순서대로 놓는 긴 줄. <b>하드컷</b> = 효과 없이 영상을 바로 이어 붙이는 것(영화 대부분이 이렇게 해요). <b>페이드 아웃</b> = 소리나 화면이 서서히 작아지며 끝나는 것.</span>
+  <img class="shot" src="img/capcut_home.jpg?v=3" alt="캡컷 첫 화면"><p class="cap">▲ 캡컷 첫 화면 — 맨 위 큰 「프로젝트 만들기」 버튼을 눌러 시작해요</p>
+  <ol>
+    <li>캡컷 첫 화면 맨 위 <span class="ui">+ 프로젝트 만들기</span> 클릭 → 편집 화면 맨 위 가운데 프로젝트 이름 클릭 → <b>산타</b> → <span class="ui">Enter</span></li>
+    <li><span class="ui">가져오기</span> → <span class="ui">컴퓨터에서</span> → 왼쪽 <span class="ui">다운로드</span> → 영상 2개(<span class="ui">Ctrl</span> 누르고 클릭, 9번을 했다면 배경음 뺀 영상)와 음악 선택 → <span class="ui">열기</span></li>
+    <li>컷1 → 컷2 순서로 아래 타임라인에 끌어놓기, 음악은 그 아래 줄 <b>맨 앞</b>에 붙이기</li>
+    <li><b>대사는 살려요!</b> 영상 소리는 끄지 말고, 음악 클릭 → 오른쪽 <span class="ui">볼륨</span>을 <b>-15dB</b> 정도로 낮추기 (대사가 잘 들리게)</li>
+    <li><b>음악 자르기:</b> 마우스를 영상이 끝나는 곳(20초)에 올려 <b>주황색 선</b>이 끝에 오게 → <span class="ui">Ctrl</span>+<span class="ui">B</span> → 뒤에 남은 음악 클릭 → <span class="ui">Delete</span></li>
+    <li>남은 음악 클릭 → 오른쪽 <span class="ui">페이드 아웃</span> 칸에 <b>2</b> 입력</li>
+    <li><b>두 영상 사이에는 전환 효과를 넣지 않아요.</b> 그냥 붙입니다(하드컷). 전환을 넣으면 두 영상이 겹쳐지면서 20초보다 짧아지고, 서 있던 사람이 앉은 채로 밀려 들어오는 게 더 티 나요.</li>
+    <li>컷2(마지막 영상) 클릭 → 오른쪽 <span class="ui">기본</span> 탭 → <span class="ui">페이드 아웃</span>(영상) <b>0.7</b> 입력 → 화면이 어둡게 끝나요</li>
+    <li>타임라인 맨 끝에 마우스를 올려 <b>총 길이가 20초</b>인지 확인 (10초 + 10초)</li>
+  </ol>
+  <p class="tip">⏱️ <b>이 영상은 10초 + 10초 = 20초로 고정이에요.</b> 중간에 흐릿한 부분이나 말 사이 공백이 거슬려도 <b>영상을 자르지 마세요.</b> 자르면 대사가 잘리고 20초가 깨져요. 마음에 안 드는 클립은 자르는 대신 <b>그 클립만 다시 생성</b>합니다(6·7번).<br>✂️ 캡컷은 <b>마우스가 있는 곳(주황색 선)</b>에서 잘라요. 엉뚱한 곳이 잘리면 <span class="ui">Ctrl</span>+<span class="ui">Z</span>로 되돌리기!<br>💎 보석·Pro 표시가 있는 효과는 유료라서 쓰지 마세요.</p>
+</section>
+
+<!-- 12 -->
+<section class="step">
+  <h2><span class="n">12</span>1080p로 내보내기</h2>
+  <span class="where">캡컷 PC</span>
+  <span class="word"><b>1080p</b> = 가로 1920 × 세로 1080 크기의 선명한 화질. <b>H.264</b> = 어느 컴퓨터·휴대폰에서나 잘 열리는 영상 형식.</span>
+  <ol>
+    <li>오른쪽 위 <span class="ui">내보내기</span></li>
+    <li><span class="ui">해상도</span> 4K → <b>1080P</b>, <span class="ui">코덱</span> HEVC → <b>H.264</b>, 형식 <b>mp4</b>, 프레임 속도 <b>30fps</b> 확인</li>
+    <li><span class="ui">내보내기</span> → 「동영상이 저장되었습니다」가 뜨면 <span class="ui">닫기</span></li>
+  </ol>
+  <p class="tip">완성 파일은 <span class="ui">내보내기</span> 칸에 적힌 곳(보통 바탕화면)에 「산타.mp4」로 저장돼요.</p>
+</section>
+
+<!-- 13 -->
+<section class="step">
+  <h2><span class="n">13</span>내 휴대폰으로 보내기</h2>
+  <span class="where">카카오톡 PC</span>
+  <ol>
+    <li>카카오톡 PC 실행 → 휴대폰 카카오톡으로 화면의 QR 코드 찍어 로그인</li>
+    <li><span class="ui">채팅</span> → 맨 위 <b>나와의 채팅</b> 열기</li>
+    <li>완성 파일 「산타.mp4」를 채팅창에 끌어다 놓기 → <span class="ui">전송</span></li>
+    <li>휴대폰 카카오톡 → 나와의 채팅에서 영상 재생 🎉</li>
+  </ol>
+</section>
+
+<p class="end">🎉 「산타의 후임」 완성!</p>
+
+</div>
+
+<div hidden></div>
+
+<script>
+(function(){
+  function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-999px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+  function done(b,ok){b.textContent=ok?'✓ 복사됨':'다시 시도';b.classList.toggle('ok',ok);setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)}
+  document.querySelectorAll('button.btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.c).textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(b,true)}).catch(function(){done(b,fallback(t))})}
+      else done(b,fallback(t));
+    });
+  });
+})();
+</script>
+</body>
+</html>
