@@ -77,6 +77,32 @@
 
   .end{text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:32px;margin:60px 0 0;color:var(--accent)}
   .end small{display:block;font-size:19px;color:var(--coral);margin-top:4px}
+
+  .gal{margin:0 0 26px}
+  .gal h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:22px;margin:0 0 10px}
+  .gal .wide{display:block;position:relative;border-radius:16px;overflow:hidden;margin-bottom:8px;text-decoration:none;color:#fff}
+  .gal .wide img{width:100%;display:block;aspect-ratio:16/7;object-fit:cover}
+  .gal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .gal a.tile{position:relative;display:block;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;background:#222}
+  .gal a.tile img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .3s}
+  .gal a.tile:hover img{transform:scale(1.04)}
+  .gal .lab{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px;line-height:1.35;font-weight:700}
+  .gal .lab small{display:block;font-weight:400;font-size:12px;opacity:.85}
+  .gal .more{display:block;text-align:right;font-size:15px;margin-top:6px}
+  .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .proc figure{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .proc img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block}
+  .proc figcaption{padding:8px 10px;font-size:13.5px;line-height:1.5;color:#333}
+  .proc figcaption b{display:block;color:var(--coral);font-size:12px}
+  @media(max-width:600px){.proc{grid-template-columns:1fr 1fr}}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .ex figure{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .ex figure.full{grid-column:1/-1}
+  .ex img{width:100%;display:block}
+  .ex figcaption{padding:8px 12px;font-size:14.5px;color:#444}
+  .ex figcaption b{color:var(--accent)}
+  .shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0 4px;display:block}
+  .cap{font-size:14px;color:var(--sub);margin:0 0 12px}
   @media print{.btn,.links,.chat{display:none}body{background:#fff}}
 </style>
 </head>
@@ -86,6 +112,20 @@
 <p class="kicker">🎬 당근모임 · 내 영상 감독 되기</p>
 <h1>AI 인터뷰어와 함께<br><span class="t2">내 영상 설계도 만들기</span></h1>
 <p class="lead">오늘은 정해진 영상을 따라 만들지 않아요. <b>챗GPT가 기자처럼 질문하고, 나는 대답만</b> 하면 돼요. 대답이 끝나면 <b>16초짜리 내 영상의 설계도</b>(로그라인 · 콘티 · 캐릭터 · 공간 · 영상 프롬프트 · 배경음악)가 한 번에 나와요.</p>
+
+<section class="gal" aria-label="지수의 2026 AI 영상">
+  <h3>🎞️ 올해 지수가 만든 AI 영상</h3>
+  <a class="wide" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/moon.jpg" alt="달이 정한 연"><span class="lab" style="font-size:16px">달이 정한 연<small>영화 · 3분 45초</small></span></a>
+  <div class="grid">
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/drama.jpg" alt="앙숙이 보름마다 어른이 됩니다" loading="lazy"><span class="lab">앙숙이 보름마다 어른이 됩니다<small>숏드라마</small></span></a>
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/gimcheon.jpg" alt="사진첩 속 아랫장터" loading="lazy"><span class="lab">사진첩 속 아랫장터<small>공모전 출품작</small></span></a>
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/ceramic.jpg" alt="세라믹이 사라진 세상" loading="lazy"><span class="lab">세라믹이 사라진 세상<small>공모전 출품작</small></span></a>
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/hanjang.jpg" alt="한장이" loading="lazy"><span class="lab">한장이<small>캐릭터 IP</small></span></a>
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/flower.jpg" alt="꽃이 꽃을 피웁니다" loading="lazy"><span class="lab">꽃이 꽃을 피웁니다<small>공모전 출품작</small></span></a>
+    <a class="tile" href="https://mymama0928-hue.github.io/jisoo-ai-video/#reel" target="_blank" rel="noopener"><img src="img/sugar.jpg" alt="녹지 않는 오후" loading="lazy"><span class="lab">녹지 않는 오후<small>뮤직비디오</small></span></a>
+  </div>
+  <a class="more" href="https://mymama0928-hue.github.io/jisoo-ai-video/" target="_blank" rel="noopener">포트폴리오 전체 보기 →</a>
+</section>
 
 <div class="chat" aria-label="AI 인터뷰 예시">
   <div class="bub ai">어떤 영상을 만들고 싶으세요?<br>1. 짧은 드라마 한 장면 &nbsp;2. 추억 속 한 장면 &nbsp;3. 동물·캐릭터 이야기<br><small>직접 말씀하셔도 돼요.</small></div>
@@ -118,6 +158,13 @@
     <tr><td>5</td><td>배경음악</td><td>가사 없는 연주곡 만들기</td></tr>
     <tr><td>6</td><td>편집</td><td>영상 2개와 음악을 이어 16초로 완성</td></tr>
   </table>
+  <p style="margin:16px 0 4px"><b>「사진첩 속 아랫장터」 — 콘티 문장 한 줄이 장면 하나가 됐어요</b></p>
+  <div class="proc">
+    <figure><img src="img/g02.jpg" alt="" loading="lazy"><figcaption><b>콘티 1</b>골목 입구 셀카. 셋이 고개를 맞대고 웃는다.</figcaption></figure>
+    <figure><img src="img/g03.jpg" alt="" loading="lazy"><figcaption><b>콘티 2</b>건어물 가게 앞. 간고등어와 명태가 매달려 있다.</figcaption></figure>
+    <figure><img src="img/g05.jpg" alt="" loading="lazy"><figcaption><b>콘티 3</b>목공 체험. 대패질에 나무 부스러기가 말려 나온다.</figcaption></figure>
+    <figure><img src="img/g10.jpg" alt="" loading="lazy"><figcaption><b>콘티 4</b>흑백 사진이 열린다. 1954년 시장 기둥을 세운다.</figcaption></figure>
+  </div>
   <p class="tip">💡 오늘은 AI 인터뷰어가 <b>1~5번에 필요한 글과 프롬프트</b>를 한 번에 만들어 줘요. 6번 편집은 집에서 해요.</p>
 </section>
 
@@ -131,6 +178,7 @@
     <li>아래 노란 <b>복사</b> 버튼 → 입력 칸에 붙여넣기(<span class="ui">Ctrl</span>+<span class="ui">V</span>) → <span class="ui">Enter</span></li>
     <li>챗GPT가 첫 질문을 하면 대답하기 시작!</li>
   </ol>
+  <img class="shot" src="img/chatgpt_home.jpg" alt="챗GPT 첫 화면" loading="lazy"><p class="cap">▲ 챗GPT 첫 화면 — 가운데 입력 칸에 붙여넣어요</p>
   <div class="cp"><div class="t">🎙️ AI 인터뷰어 프롬프트<small>통째로 복사해서 붙여넣으세요</small></div><button class="btn" data-c="interviewer">복사</button></div>
   <pre class="show long" id="interviewer">너는 AI 영상을 처음 만드는 사람을 돕는 친절한 '영상 감독 인터뷰어'야. 나와 대화하면서 내가 만들고 싶은 16초짜리 짧은 영상을 함께 찾고, 마지막에 구글 플로우(Veo 3.1 - Lite)로 바로 만들 수 있는 설계도를 만들어 줘.
 
@@ -233,6 +281,12 @@
     <tr><td>⑦ 배경음악</td><td>플로우 뮤직에 붙여넣기</td><td><a href="../snowbench-class/#s10" target="_blank" rel="noopener">첫눈 벤치 10번</a></td></tr>
     <tr><td>⑧ 디렉팅 카드</td><td>아래 6번 카드에 옮겨 적기</td><td><a href="#s6">6번</a></td></tr>
   </table>
+  <p style="margin:14px 0 4px"><b>🎬 설계도가 이렇게 영상이 돼요 — 예시 「첫눈 벤치」</b></p>
+  <div class="ex">
+    <figure><img src="img/char_grandma.jpg" alt="캐릭터 시트 예시" loading="lazy"><figcaption><b>③ 캐릭터 시트</b>로 만든 인물</figcaption></figure>
+    <figure><img src="img/space_bench.jpg" alt="공간 사진 예시" loading="lazy"><figcaption><b>④ 공간 사진</b>으로 만든 배경</figcaption></figure>
+    <figure class="full"><img src="img/clip1_poster.jpg" alt="완성 영상 장면" loading="lazy"><figcaption><b>⑤ 캐릭터 정보 + ⑥ 영상 프롬프트</b>로 만든 8초 영상 — <a href="../snowbench-class/" target="_blank" rel="noopener">완성 영상 보기</a></figcaption></figure>
+  </div>
   <p style="margin:14px 0 4px"><b>고치고 싶을 땐 이렇게 말해요</b></p>
   <div class="cp"><div class="t">✏️ 고치기 예시 ① 대사<small>번호를 붙이면 그 부분만 고쳐요</small></div><button class="btn" data-c="fix1">복사</button></div>
   <pre class="show" id="fix1">② 콘티의 컷 1 대사를 더 짧게 바꿔 줘. 그리고 바뀐 대사로 ⑥ 컷 1 영상 프롬프트도 다시 써 줘.</pre>
